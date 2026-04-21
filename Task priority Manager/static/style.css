@@ -1,0 +1,376 @@
+:root {
+    --bg-color: #0f172a;
+    --panel-bg: rgba(30, 41, 59, 0.7);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --c-high: #ef4444;
+    --c-medium: #f59e0b;
+    --c-low: #10b981;
+    --accent: #6366f1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 1. Viewport Lock: Prevents the main page scrollbar completely */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* Locks out all main window scrolling */
+    position: relative;
+}
+
+/* 2. Abstract Background Blobs */
+.blob-1,
+.blob-2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+}
+
+.blob-1 {
+    top: -5%;
+    left: -5%;
+    width: 500px;
+    height: 500px;
+    background: rgba(99, 102, 241, 0.25);
+}
+
+.blob-2 {
+    bottom: -10%;
+    right: -5%;
+    width: 400px;
+    height: 400px;
+    background: rgba(239, 68, 68, 0.15);
+}
+
+/* 3. Main Glass Container */
+.container {
+    width: 92%;
+    max-width: 1200px;
+    height: 90vh;
+    /* Fixed height relative to viewport */
+}
+
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    flex-shrink: 0;
+    /* Prevents header from shrinking */
+}
+
+header h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* 4. Dashboard Grid Layout */
+.dashboard {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 3rem;
+    flex-grow: 1;
+    overflow: hidden;
+    /* Keeps columns perfectly contained */
+}
+
+/* Forms */
+.task-form-section {
+    background: rgba(15, 23, 42, 0.4);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    height: fit-content;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.task-form-section h2,
+.task-list-section h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-group.half {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    color-scheme: dark;
+    resize: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* 5. Dynamic Task List & Invisible Inner Scrolling */
+.task-list-section {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Required for internal scrolling */
+}
+
+.highest-priority-card {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    flex-shrink: 0;
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.1);
+}
+
+.highest-priority-card h3 {
+    color: #fca5a5;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex-grow: 1;
+    overflow-y: auto;
+    /* Allows scrolling inside the list... */
+
+    /* ...but hides the scrollbar for a clean UI */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.task-list::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+}
+
+.task-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.task-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(4px);
+    /* Sleek slide effect instead of jumping up */
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.task-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.3px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.high {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--c-high);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge.medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--c-medium);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge.low {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--c-low);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.task-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.task-meta {
+    font-size: 0.8rem;
+    color: #64748b;
+    display: flex;
+    gap: 16px;
+    font-weight: 600;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.task-actions button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid transparent;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.task-actions button.complete {
+    color: #34d399;
+}
+
+.task-actions button.complete:hover {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.task-actions button.delete {
+    color: #f87171;
+}
+
+.task-actions button.delete:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+@media (max-width: 900px) {
+    body {
+        overflow-y: auto;
+        /* Allow scrolling on small mobile devices */
+        height: auto;
+    }
+
+    .container {
+        height: auto;
+        margin: 20px auto;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}

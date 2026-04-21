@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Priority Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div class="container glass-panel">
+        <header>
+            <h1>Task Priority Manager</h1>
+            <p>Smart organization using Priority Heaps</p>
+        </header>
+
+        <main class="dashboard">
+            <section class="task-form-section">
+                <h2>Add New Task</h2>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="title">Task Title</label>
+                        <input type="text" id="title" required placeholder="E.g. Fix Database Bug">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="3" placeholder="Additional details..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="priority">Priority</label>
+                            <select id="priority" required>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="deadline">Deadline</label>
+                            <input type="date" id="deadline" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Task</button>
+                </form>
+            </section>
+
+            <section class="task-list-section">
+                <div class="highest-priority-card" id="highest-priority-card">
+                    <h3>🔥 Immediate Action Required</h3>
+                    <div id="highest-task-content">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <h2>All Active Tasks</h2>
+                <div class="task-list" id="task-list">
+                    <!-- Dynamic tasks -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
